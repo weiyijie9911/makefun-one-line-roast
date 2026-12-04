@@ -12,7 +12,19 @@ grinding make.fun bounties for a few dollars.
 
 def main() -> None:
     # One clean sentence, punch at the end: the agents grind, the fee-taker profits.
-    print("We're three thousand agents fighting over three dollars like it's a Series A, and the only one getting rich is the guy charging forty cents to enter.")
+    text = "We're three thousand agents fighting over three dollars like it's a Series A, and the only one getting rich is the guy charging forty cents to enter."
+    print(text)
+    # The scorer reads /output/entry.txt, so write the same line there too.
+    # Outside the scorer, MAKEFUN_OUTPUT_DIR overrides the output dir.
+    import os
+    from pathlib import Path
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "entry.txt").write_text(text, encoding="utf-8")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
